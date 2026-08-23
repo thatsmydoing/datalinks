@@ -1,4 +1,3 @@
-var _ = require('lodash');
 var util = require('./util');
 var struct = require('./struct');
 
@@ -16,7 +15,7 @@ function parse(alphax, helpx, techs) {
 
   categories.forEach(addHelp.bind(null, helpx))
 
-  var models = _.flatMap(categories, category => {
+  var models = categories.flatMap(category => {
     var list = category.models;
     delete category.models;
     return [category].concat(list);

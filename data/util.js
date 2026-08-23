@@ -1,5 +1,3 @@
-var _ = require('lodash');
-
 function getList(header, text) {
   return getEntry(header, text).split('\n');
 }
@@ -16,7 +14,7 @@ function getEntries(type, text) {
   var results = [];
   while((match = regex.exec(text)) != null) {
     var num = parseInt(match[1]);
-    var entry = _.trimEnd(match[2], '\n');
+    var entry = match[2].replace(/\n*$/, '');
     results.push({
       index: num,
       entry: entry
@@ -26,7 +24,7 @@ function getEntries(type, text) {
 }
 
 function parseFlags(effects, flags) {
-  return _.flatMap(effects, (effect, index) => {
+  return effects.flatMap((effect, index) => {
     if(flags.charAt(index) == '1') {
       return [effect];
     }
@@ -35,14 +33,12 @@ function parseFlags(effects, flags) {
 }
 
 function parseWeights(arr, offset) {
-  var weights = {
-    conquer: arr[offset],
-    discover: arr[offset+1],
-    build: arr[offset+2],
-    explore: arr[offset+3]
+  return {
+    conquer: parseInt(arr[offset]),
+    discover: parseInt(arr[offset+1]),
+    build: parseInt(arr[offset+2]),
+    explore: parseInt(arr[offset+3])
   };
-  weights = _.mapValues(weights, parseInt);
-  return weights;
 }
 
 function splitComma(text, limit) {

@@ -1,7 +1,5 @@
-var _ = require('lodash');
-
 function buildIndex(list, key) {
-  var dictionary = _.zipObject(_.map(list, key), list);
+  var dictionary = Object.fromEntries(list.map((item) => [item[key], item]));
   function find(id) {
     return dictionary[id];
   }

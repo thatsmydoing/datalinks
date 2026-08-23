@@ -1,4 +1,3 @@
-var _ = require('lodash');
 var util = require('./util');
 var struct = require('./struct');
 
@@ -31,7 +30,7 @@ function parse(alphax, blurbsx, helpx) {
       projLines,
       parseSecretProject,
       'PROJECT',
-      _.identity,
+      (i) => i,
       'HELPPROJ',
       blurbsx,
       helpx

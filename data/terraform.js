@@ -1,13 +1,11 @@
-var _ = require('lodash');
 var util = require('./util');
 var struct = require('./struct');
 
 function parse(alphax, helpx) {
-  var list = _.chain(util.getList('TERRAIN', alphax))
+  var list = util.getList('TERRAIN', alphax)
     .map(util.splitComma)
     .flatMap(parseEntries)
-    .filter(validTerraform)
-    .value()
+    .filter(validTerraform);
 
   var byIndex = struct.buildIndex(list, 'index');
 
@@ -15,7 +13,14 @@ function parse(alphax, helpx) {
   addHelp(byIndex.find, 'HELPTERRASEA', 20, helpx);
 
   // remove duplicate for land/sea
-  return _.uniqBy(list, 'name');
+  var seen = new Set();
+  return list.filter((item) => {
+    if (seen.has(item.name)) {
+      return false;
+    }
+    seen.add(item.name);
+    return true;
+  });
 }
 
 function parseEntries(arr, index) {

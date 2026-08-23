@@ -1,6 +1,4 @@
 var fs = require('fs');
-var _ = require('lodash');
-var util = require('./util');
 var tech = require('./tech');
 var concept = require('./concept');
 var facility = require('./facility');
@@ -38,6 +36,7 @@ var conceptsx = readData('conceptsx');
 var helpx = readData('helpx');
 
 var techs = tech.parse(alphax, blurbsx);
+
 var concepts = concept.parse(conceptsx);
 var facilities = facility.parse(alphax, blurbsx, helpx);
 var terraforms = terraform.parse(alphax, helpx);

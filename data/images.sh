@@ -49,7 +49,6 @@ done
 
 rename() {
     node -p <<EOF
-var _ = require('lodash');
 var name = '$1';
 if(name.startsWith('x')) {
     name.substring(1);
@@ -57,7 +56,7 @@ if(name.startsWith('x')) {
 else {
     var num = parseInt(name.substring(3));
     if(num > 33) num += 31;
-    'fac'+_.padStart(num, 3, '0');
+    'fac'+String(num).padStart(3, '0');
 }
 EOF
 }

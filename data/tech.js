@@ -1,4 +1,3 @@
-var _ = require('lodash');
 var util = require('./util');
 var struct = require('./struct');
 
@@ -62,10 +61,14 @@ function parseArray(arr, index) {
 }
 
 function getDirection(weights) {
-  var weightList = _.toPairs(weights).map(function(a) {
-    return { name: a[0], value: a[1] }
-  });
-  return _.maxBy(weightList, 'value').name;
+  return Object.entries(weights)
+    .reduce((acc, [name, value]) => {
+      if (value > acc[1]) {
+        return [name, value];
+      } else {
+        return acc;
+      }
+    }, [undefined, -1])[0];
 }
 
 function validTech(tech) {
@@ -92,8 +95,9 @@ function calculateLevels(list, byId) {
     }
     else {
       var prerequisites = tech.prerequisites.map(byId);
-      if(_.every(prerequisites, 'level')) {
-        tech.level = 1 + _.max(_.map(prerequisites, 'level'))
+      var levels = prerequisites.map(({ level }) => level);
+      if(levels.every(Boolean)) {
+        tech.level = 1 + levels.reduce((a, b) => Math.max(a, b), 0);
       }
     }
 
